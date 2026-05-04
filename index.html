@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Treasures — Fine Jewelry & Timepieces</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --cream:   #f8f4ee;
+      --warm:    #f0e8d8;
+      --gold:    #c9a84c;
+      --gold-lt: #e2c97e;
+      --gold-dk: #8c6a1a;
+      --ink:     #1a1208;
+      --muted:   #7a6a50;
+      --border:  #ddd0b8;
+    }
+
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ─────────────────────────────────────────── */
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .divider {
+      display: inline-block;
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin: 0 .75rem;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5vw;
+    }
+    .nav-logo {
+      font-family: fantasy;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: .08em;
+      color: var(--ink);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--muted);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7vw 6vw 7vw 10vw;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6.5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      max-width: 400px;
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .85rem 2.5rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      transition: background .3s, transform .2s;
+      align-self: flex-start;
+    }
+    .btn-gold:hover { background: var(--gold-dk); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .85rem 2.5rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      transition: background .3s, color .3s;
+    }
+    .btn-outline:hover { background: var(--gold); color: #fff; }
+
+    .hero-image-side {
+      position: relative;
+      overflow: hidden;
+      background: var(--warm);
+    }
+    .hero-image-side::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,.07) 40px,
+        rgba(201,168,76,.07) 41px
+      );
+    }
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--gold);
+      /*opacity: .5;*/
+    }
+    .hero-image-placeholder svg { width: 64px; height: 64px; }
+    .hero-image-placeholder p {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── MARQUEE STRIP ───────────────────────────────────── */
+    .marquee-strip {
+      background: var(--ink);
+      overflow: hidden;
+      padding: .75rem 0;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-inner span {
+      display: inline-block;
+      padding: 0 2rem;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      font-weight: 500;
+    }
+    .marquee-inner span::after {
+      content: '✦';
+      padding-left: 2rem;
+      color: var(--gold);
+      font-size: .5rem;
+    }
+    @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+    /* ── WHAT WE SELL ────────────────────────────────────── */
+    .products {
+      padding: 8rem 10vw;
+      background: var(--cream);
+    }
+    .products-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .products-header .section-label { display: block; margin-bottom: .75rem; }
+    .products-header .section-title { margin-bottom: 1rem; }
+    .products-header p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: .95rem;
+    }
+
+      .products-grid {
+          display: grid;
+          /*grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));*/
+          grid-template-columns: repeat(auto-fill, minmax(223px, 1fr));
+          gap: 1.5rem;
+      }
+    .product-card {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+    .product-card:hover::before { transform: scaleX(1); }
+    .product-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .product-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: .35rem;
+      color: var(--ink);
+    }
+    .product-card p {
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .03em;
+    }
+    .product-badge {
+      position: absolute;
+      top: .75rem; right: .75rem;
+      background: var(--gold);
+      color: #fff;
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+      font-weight: 500;
+    }
+
+    /* ── NEW IN STOCK ────────────────────────────────────── */
+    .new-in {
+      padding: 8rem 10vw;
+      background: var(--warm);
+    }
+    .new-in-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .new-in-header .section-label { display: block; margin-bottom: .75rem; }
+
+    .new-in-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ── ITEM CARD (editable) ────────────────────────────── */
+    .item-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .item-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.1); }
+    .item-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* If you add a real <img> inside .item-img it will fill this space */
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder shown when no image is present */
+    .item-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .75rem;
+      color: var(--gold);
+      opacity: .45;
+      padding: 2rem;
+      text-align: center;
+    }
+    .item-img-placeholder svg { width: 40px; height: 40px; }
+    .item-img-placeholder span {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .item-tag {
+      position: absolute;
+      top: .75rem; left: .75rem;
+      background: var(--gold);
+      color: #fff;
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      font-weight: 500;
+    }
+    .item-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .item-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: .25rem;
+    }
+    .item-body .item-desc {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: .85rem;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: .85rem;
+      margin-top: .85rem;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .item-meta .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold-dk);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* ── HOW TO UPDATE NOTE ──────────────────────────────── */
+    .update-tip {
+      margin-top: 2.5rem;
+      border: 1px dashed var(--gold);
+      padding: 1.25rem 1.75rem;
+      background: rgba(201,168,76,.04);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .update-tip .tip-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .update-tip p { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+    .update-tip strong { color: var(--ink); }
+
+    /* ── VISIT US ────────────────────────────────────────── */
+    .visit {
+      padding: 8rem 10vw;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .visit-text .section-label { display: block; margin-bottom: .75rem; }
+    .visit-text .section-title { margin-bottom: 1.5rem; }
+    .visit-text p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: .95rem;
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-icon {
+      width: 38px; height: 38px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .info-label {
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: .2rem;
+    }
+    .info-value { color: var(--ink); line-height: 1.6; }
+
+    .visit-map {
+      /*aspect-ratio: 1 / 1.1;*/
+      background: var(--warm);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--gold);
+      /*opacity: .6;*/
+      position: relative;
+      overflow: hidden;
+    }
+    .visit-map::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 32px,
+        rgba(201,168,76,.08) 32px, rgba(201,168,76,.08) 33px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent, transparent 32px,
+        rgba(201,168,76,.08) 32px, rgba(201,168,76,.08) 33px
+      );
+    }
+    .visit-map svg { width: 48px; height: 48px; position: relative; z-index: 1; }
+    .visit-map p {
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative; z-index: 1;
+      text-align: center;
+      /*padding: 0 2rem;*/
+    }
+
+    /* ── WATCH REPAIR ────────────────────────────────────── */
+    .repair {
+      background: var(--ink);
+      padding: 6rem 10vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .repair-text .section-label { color: var(--gold-lt); margin-bottom: .75rem; display: block; }
+    .repair-text .section-title { color: #fff; margin-bottom: 1rem; }
+    .repair-text p { color: rgba(255,255,255,.55); max-width: 480px; font-size: .95rem; }
+    .repair-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .repair-feat {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .05em;
+    }
+    .repair-feat::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: .6rem;
+    }
+    .repair-cta { flex-shrink: 0; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 3.5rem 10vw;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      color: rgba(255,255,255,.5);
+      font-size: .82rem;
+    }
+    .footer-brand .nav-logo { color: #fff; margin-bottom: .75rem; display: block; }
+    .footer-brand .nav-logo span { color: var(--gold); }
+    .footer-brand p { line-height: 1.8; max-width: 280px; }
+    .footer-col h4 {
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { padding: .3rem 0; }
+    .footer-col ul li a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 1.25rem 10vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .72rem;
+      color: rgba(255,255,255,.3);
+      letter-spacing: .08em;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image-side { min-height: 40vw; }
+      .hero-text { padding: 5rem 8vw; }
+      .visit { grid-template-columns: 1fr; gap: 3rem; }
+      footer { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .repair { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .products { padding: 5rem 6vw; }
+      .new-in  { padding: 5rem 6vw; }
+      .visit   { padding: 5rem 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo"><span>Treasures</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">What We Carry</a></li>
+    <!--<li><a href="#new-in">New In Stock</a></li>-->
+    <li><a href="#visit">Visit Us</a></li>
+    <!--<li><a href="#repair">Watch Repair</a></li>-->
+  </ul>
+</nav>
+
+<!-- ══════════════════════ HERO ═════════════════════════ -->
+<section class="hero">
+  <div class="hero-text">
+    <!--<p class="hero-eyebrow">Est. in your community</p>-->
+    <h1 style="font-size:60px;">10KT & 14KT Gold, Diamonds, Sterling Silver & Fragrances</h1>
+    <p class="hero-sub">
+      Affordable prices & guaranteed lifetime upgrading!.
+    </p>
+    <a href="#visit" class="btn-gold">Find Our Store</a>
+  </div>
+  <div class="hero-image-side">
+    <div class="hero-image-placeholder">
+      <!--<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z"/>
+      </svg>-->
+        <img src="Img/hero.webp" style="width:150%" />
+      <!--<p>Replace with your store<br>or hero product photo</p>-->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MARQUEE ══════════════════════ -->
+<div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-inner">
+        <span>10KT Gold</span><span>14KT Gold</span><span>Diamonds</span>
+        <span>Sterling Silver</span><span>Fragrances</span>
+        <span>10KT Gold</span><span>14KT Gold</span><span>Diamonds</span>
+        <span>Sterling Silver</span><span>Fragrances</span>
+        <span>10KT Gold</span><span>14KT Gold</span><span>Diamonds</span>
+        <span>Sterling Silver</span><span>Fragrances</span>
+        <span>10KT Gold</span><span>14KT Gold</span><span>Diamonds</span>
+        <span>Sterling Silver</span><span>Fragrances</span>
+    </div>
+</div>
+
+<!-- ══════════════════════ WHAT WE SELL ═════════════════ -->
+<section class="products" id="products">
+  <div class="products-header">
+    <span class="section-label">Our Collection</span>
+    <h2 class="section-title">What We Carry In Store</h2>
+    <p>Every piece is hand-selected and available to try on. Come in and find your perfect match.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+        <span class="product-icon">🏅</span>
+      <h3>10KT Gold</h3>
+      <p>10KT Gold for every style</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-badge">Popular</div>
+      <span class="product-icon">💍</span>
+      <h3>14KT Gold</h3>
+      <p>Classic 14k gold.</p>
+    </div>
+
+    <div class="product-card">
+        <span class="product-icon">💎</span>
+      <h3>Diamonds</h3>
+      <p>Luxury Diamonds.</p>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🌸</span>
+      <h3>Fragrances</h3>
+      <p>Curated selection of fine fragrances, in-store exclusive.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-badge">New</div>
+      <span class="product-icon">✨</span>
+      <h3>Sterling Silver</h3>
+      <p>Elegant sterling silver pieces.</p>
+    </div>
+
+    <!--<div class="product-card">
+      <span class="product-icon">✨</span>
+      <h3>Chains &amp; Bracelets</h3>
+      <p>Cuban links, rope chains, tennis bracelets &amp; more — 10k–14k gold.</p>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🔧</span>
+      <h3>Watch Repair</h3>
+      <p>Battery replacement, band fitting, and professional servicing.</p>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🪙</span>
+      <h3>10k &amp; 14k Gold</h3>
+      <p>Wide selection of solid gold pieces at competitive prices.</p>
+    </div>-->
+
+  </div>
+</section>
+
+<!-- ══════════════════════ NEW IN STOCK ═════════════════ -->
+<!--<section class="new-in" id="new-in">
+  <div class="new-in-header">
+    <div>
+      <span class="section-label">Just Arrived</span>
+      <h2 class="section-title">New In Stock</h2>
+    </div>-->
+    <!-- You can link a "see all" to a future page -->
+  <!--</div>-->
+
+  <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║  HOW TO UPDATE THIS SECTION                             ║
+    ║  • Duplicate any .item-card block below                 ║
+    ║  • Change the name, description, price and tag          ║
+    ║  • To add a photo: replace the <div class="item-img-    ║
+    ║    placeholder"> block with <img src="your-photo.jpg">  ║
+    ║    inside the <div class="item-img"> wrapper            ║
+    ╚══════════════════════════════════════════════════════════╝
+  -->
+
+  <!--<div class="new-in-grid">-->
+
+      <!-- ITEM 1 — edit or replace -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">New</span>-->
+              <!-- PHOTO SLOT: replace the placeholder below with <img src="photo.jpg" alt="Item name"> -->
+              <!--<div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>14k Cuban Link Chain</h3>
+              <p class="item-desc">5mm solid gold — available in 18" &amp; 22" lengths.</p>
+              <div class="item-meta">
+                  <span>In Store Only</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>-->
+
+      <!-- ITEM 2 -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">New</span>
+              <div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>Gold Hoop Earrings</h3>
+              <p class="item-desc">10k yellow gold — large &amp; medium sizes now in stock.</p>
+              <div class="item-meta">
+                  <span>In Store Only</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>-->
+
+      <!-- ITEM 3 -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">Trending</span>
+              <div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>Diamond Pendant</h3>
+              <p class="item-desc">14k white gold setting with natural diamond center stone.</p>
+              <div class="item-meta">
+                  <span>Limited Stock</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>-->
+
+      <!-- ITEM 4 -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">Trending</span>
+              <div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>Men's Watch</h3>
+              <p class="item-desc">Classic stainless steel timepiece — dress &amp; casual styles.</p>
+              <div class="item-meta">
+                  <span>In Store Only</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>-->
+
+      <!-- ITEM 5 -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">Trending</span>
+              <div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>Men's Watch</h3>
+              <p class="item-desc">Classic stainless steel timepiece — dress &amp; casual styles.</p>
+              <div class="item-meta">
+                  <span>In Store Only</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>-->
+
+      <!-- ITEM 6 -->
+      <!--<div class="item-card">
+          <div class="item-img">
+              <span class="item-tag">Trending</span>
+              <div class="item-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75z" /></svg>
+                  <span>Add item photo here</span>
+              </div>
+          </div>
+          <div class="item-body">
+              <h3>Men's Watch</h3>
+              <p class="item-desc">Classic stainless steel timepiece — dress &amp; casual styles.</p>
+              <div class="item-meta">
+                  <span>In Store Only</span>
+                  <span class="price">Ask In Store</span>
+              </div>
+          </div>
+      </div>
+
+  </div>--><!-- / new-in-grid -->
+
+  <!--<div class="update-tip">
+    <span class="tip-icon">✏️</span>
+    <p>
+      <strong>To update this section:</strong> Open <code>index.html</code> in any text editor.
+      Find the <code>&lt;!-- ITEM 1 —&gt;</code> comment and edit the name, description, and tag.
+      To add a photo, save your image next to the HTML file and replace the placeholder block with
+      <code>&lt;img src="your-photo.jpg" alt="Item name"&gt;</code> inside the <code>.item-img</code> div.
+      Duplicate an item block to add more items.
+    </p>
+  </div>-->
+<!--</section>-->
+
+<!-- ══════════════════════ WATCH REPAIR ═════════════════ -->
+<!--<section class="repair" id="repair">
+  <div class="repair-text">
+    <span class="section-label">In-Store Service</span>
+    <h2 class="section-title" style="color:#fff;">Watch Repair<br>While You Wait</h2>
+    <p>Bring in your timepiece and our skilled technicians will have it ticking like new. No appointment needed for most services.</p>
+    <div class="repair-features">
+      <span class="repair-feat">Battery Replacement</span>
+      <span class="repair-feat">Band &amp; Strap Fitting</span>
+      <span class="repair-feat">Crystal Replacement</span>
+      <span class="repair-feat">Pressure Testing</span>
+      <span class="repair-feat">Stem &amp; Crown Repair</span>
+      <span class="repair-feat">Full Servicing</span>
+    </div>
+  </div>
+  <div class="repair-cta">
+    <a href="#visit" class="btn-outline">Come In Today</a>
+  </div>
+</section>-->
+
+<!-- ══════════════════════ VISIT US ═════════════════════ -->
+<section class="visit" id="visit">
+  <div class="visit-text">
+    <span class="section-label">Come See Us</span>
+    <h2 class="section-title">Visit Our Store</h2>
+    <p>We're a physical, walk-in jewelry store. Come try on pieces in person — our staff is always happy to help you find the perfect fit.</p>
+
+    <ul class="info-list">
+      <li>
+        <div class="info-icon">📍</div>
+        <div>
+          <p class="info-label">Address</p>
+          <!-- ✏️ UPDATE: Replace with your real address -->
+          <p class="info-value">5725 Johnston St 2105, Mall of Acadiana (Near Center Court)<br> Lafayette, LA 70503</p>
+        </div>
+      </li>
+      <li>
+        <div class="info-icon">📞</div>
+        <div>
+          <p class="info-label">Phone</p>
+          <!-- ✏️ UPDATE: Replace with your real phone number -->
+          <p class="info-value"><a href="tel:+13379830133">(337) 983-0133</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="info-icon">🕐</div>
+        <div>
+          <p class="info-label">Store Hours</p>
+          <!-- ✏️ UPDATE: Replace with your real hours -->
+          <p class="info-value">
+            Mon – Sat: 10:00 AM – 7:00 PM<br>
+            Sunday: 12:00 PM – 6:00 PM
+          </p>
+        </div>
+      </li>
+      <!--<li>
+        <div class="info-icon">📧</div>
+        <div>
+          <p class="info-label">Email</p>-->
+          <!-- ✏️ UPDATE: Replace with your real email -->
+          <!--<p class="info-value"><a href="mailto:hello@treasuresjewelry.com">hello@treasuresjewelry.com</a></p>
+        </div>
+      </li>-->
+    </ul>
+  </div>
+
+  <div class="visit-map">
+    <!--<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+    </svg>-->
+    <p style="
+    width: 100%;
+">
+        <!--Replace this box with a<br>
+        Google Maps embed for your location.<br><br>-->
+        <!--<small style="font-size:.65rem; opacity:.7">Paste &lt;iframe&gt; from Google Maps here</small>-->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.338510719039!2d-92.07547102453742!3d30.170322774860498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86249e721cede08d%3A0x1c6720b8d775ace4!2sTreasures!5e0!3m2!1sen!2sus!4v1776900142308!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo">Treasure<span>s</span></span>
+    <p>Your neighborhood jewelry store. Fine gold, diamond, sterling silver, and perfumes — all available to see and try on in person.</p>
+  </div>
+  <div class="footer-col">
+    <h4>What We Carry</h4>
+    <ul>
+      <li>10KT Gold</li>
+      <li>14KT Gold</li>
+      <li>Diamonds</li>
+      <li>Sterling Silver</li>
+      <li>Fragrances</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Visit</h4>
+    <ul>
+      <!-- ✏️ UPDATE with your real info -->
+        <li>5725 Johnston St 2105, Mall of Acadiana (Near Center Court)</li>
+        <li>Lafayette, LA 70503</li>
+        <li>(337) 983-0133</li>
+      <li>Mon–Sat 10am–7pm</li>
+      <li>Sun 12pm–6pm</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Treasures. All rights reserved.</span>
+</div>
+
+</body>
+</html>
